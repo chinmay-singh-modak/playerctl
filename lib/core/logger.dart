@@ -29,29 +29,21 @@ enum LogLevel {
 /// Logger utility for playerctl package
 class PlayerctlLogger {
   /// Current log level
-  static LogLevel _level = kDebugMode ? LogLevel.debug : LogLevel.error;
-
-  /// Get current log level
-  static LogLevel get level => _level;
-
-  /// Set log level
-  static set level(LogLevel newLevel) {
-    _level = newLevel;
-  }
+  static LogLevel level = kDebugMode ? LogLevel.debug : LogLevel.error;
 
   /// Enable all logs (debug level)
   static void enableAll() {
-    _level = LogLevel.debug;
+    level = LogLevel.debug;
   }
 
   /// Disable all logs
   static void disableAll() {
-    _level = LogLevel.none;
+    level = LogLevel.none;
   }
 
   /// Log a debug message (verbose/trace level)
   static void debug(String message, [String? tag]) {
-    if (_level >= LogLevel.debug) {
+    if (level >= LogLevel.debug) {
       final prefix = tag != null ? '[$tag] ' : '';
       debugPrint('🔍 DEBUG: $prefix$message');
     }
@@ -59,7 +51,7 @@ class PlayerctlLogger {
 
   /// Log an info message
   static void info(String message, [String? tag]) {
-    if (_level >= LogLevel.info) {
+    if (level >= LogLevel.info) {
       final prefix = tag != null ? '[$tag] ' : '';
       debugPrint('ℹ️ INFO: $prefix$message');
     }
@@ -67,7 +59,7 @@ class PlayerctlLogger {
 
   /// Log a warning message
   static void warning(String message, [String? tag]) {
-    if (_level >= LogLevel.warning) {
+    if (level >= LogLevel.warning) {
       final prefix = tag != null ? '[$tag] ' : '';
       debugPrint('⚠️ WARNING: $prefix$message');
     }
@@ -75,7 +67,7 @@ class PlayerctlLogger {
 
   /// Log an error message
   static void error(String message, [String? tag, Object? error]) {
-    if (_level >= LogLevel.error) {
+    if (level >= LogLevel.error) {
       final prefix = tag != null ? '[$tag] ' : '';
       final errorMsg = error != null ? '\n  Error: $error' : '';
       debugPrint('❌ ERROR: $prefix$message$errorMsg');
@@ -84,7 +76,7 @@ class PlayerctlLogger {
 
   /// Log a success message (info level)
   static void success(String message, [String? tag]) {
-    if (_level >= LogLevel.info) {
+    if (level >= LogLevel.info) {
       final prefix = tag != null ? '[$tag] ' : '';
       debugPrint('✅ SUCCESS: $prefix$message');
     }
@@ -92,7 +84,7 @@ class PlayerctlLogger {
 
   /// Log metadata updates (debug level)
   static void metadata(String message, [String? tag]) {
-    if (_level >= LogLevel.debug) {
+    if (level >= LogLevel.debug) {
       final prefix = tag != null ? '[$tag] ' : '';
       debugPrint('🎵 METADATA: $prefix$message');
     }
@@ -100,7 +92,7 @@ class PlayerctlLogger {
 
   /// Log player events (info level)
   static void player(String message, [String? tag]) {
-    if (_level >= LogLevel.info) {
+    if (level >= LogLevel.info) {
       final prefix = tag != null ? '[$tag] ' : '';
       debugPrint('📋 PLAYER: $prefix$message');
     }
@@ -108,7 +100,7 @@ class PlayerctlLogger {
 
   /// Log volume events (debug level)
   static void volume(String message, [String? tag]) {
-    if (_level >= LogLevel.debug) {
+    if (level >= LogLevel.debug) {
       final prefix = tag != null ? '[$tag] ' : '';
       debugPrint('🔊 VOLUME: $prefix$message');
     }
@@ -116,7 +108,7 @@ class PlayerctlLogger {
 
   /// Log network/server events (debug level)
   static void network(String message, [String? tag]) {
-    if (_level >= LogLevel.debug) {
+    if (level >= LogLevel.debug) {
       final prefix = tag != null ? '[$tag] ' : '';
       debugPrint('🌐 NETWORK: $prefix$message');
     }
@@ -124,7 +116,7 @@ class PlayerctlLogger {
 
   /// Log sync/timer events (debug level)
   static void sync(String message, [String? tag]) {
-    if (_level >= LogLevel.debug) {
+    if (level >= LogLevel.debug) {
       final prefix = tag != null ? '[$tag] ' : '';
       debugPrint('🔄 SYNC: $prefix$message');
     }

@@ -60,7 +60,7 @@ class VolumeController implements IVolumeController {
       if (currentVolume == null) return false;
 
       final newVolume = (currentVolume + percentage).clamp(0, 100);
-      return setVolume(newVolume, player);
+      return await setVolume(newVolume, player);
     } catch (e) {
       debugPrint('Error increasing volume: $e');
       return false;
@@ -74,7 +74,7 @@ class VolumeController implements IVolumeController {
       if (currentVolume == null) return false;
 
       final newVolume = (currentVolume - percentage).clamp(0, 100);
-      return setVolume(newVolume, player);
+      return await setVolume(newVolume, player);
     } catch (e) {
       debugPrint('Error decreasing volume: $e');
       return false;
