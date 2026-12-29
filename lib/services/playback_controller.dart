@@ -95,27 +95,38 @@ class PlaybackController implements IPlaybackController {
   Future<int?> getPosition([String? player]) async {
     final output = await _executor.executeCommandWithOutput('position', player);
     if (output == null) return null;
-    return int.tryParse(output.trim());
+    // `playerctl position` prints fractional seconds, e.g. "107.770000".
+    final seconds = double.tryParse(output.trim());
+    if (seconds == null || !seconds.isFinite) return null;
+    return (seconds * Duration.microsecondsPerSecond).round();
   }
 
   /// Seek to absolute position in microseconds
   Future<bool> seekTo(int positionMicroseconds, [String? player]) async {
-    final args = player != null
-        ? ['--player=$player', 'position', positionMicroseconds.toString()]
-        : ['position', positionMicroseconds.toString()];
-    return _executor.executeCommandWithArgs(args);
+    return _setPosition(_toSeconds(positionMicroseconds), player);
   }
 
   /// Seek forward by offset in microseconds (use negative value to seek backward)
   Future<bool> seek(int offsetMicroseconds, [String? player]) async {
-    final offset = offsetMicroseconds > 0
-        ? '+$offsetMicroseconds'
-        : offsetMicroseconds.toString();
-    final args = player != null
-        ? ['--player=$player', 'position', offset]
-        : ['position', offset];
-    return _executor.executeCommandWithArgs(args);
+    // playerctl expects the direction as a suffix: "10+" or "10-".
+    final direction = offsetMicroseconds < 0 ? '-' : '+';
+    return _setPosition(
+      '${_toSeconds(offsetMicroseconds.abs())}$direction',
+      player,
+    );
   }
+
+  Future<bool> _setPosition(String position, String? player) {
+    return _executor.executeCommandWithArgs([
+      if (player != null) '--player=$player',
+      'position',
+      position,
+    ]);
+  }
+
+  /// Format microseconds as the decimal seconds the playerctl CLI expects
+  String _toSeconds(int microseconds) =>
+      (microseconds / Duration.microsecondsPerSecond).toStringAsFixed(6);
 
   /// Seek forward by seconds
   Future<bool> seekForward(int seconds, [String? player]) async {

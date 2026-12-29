@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## Unreleased
+
+* **Bug Fixes**:
+  * Fixed `seekTo()` passing microseconds to the playerctl CLI, which expects seconds ([#1](https://github.com/chinmay-singh-modak/playerctl/issues/1))
+  * Fixed `seek()`, `seekForward()` and `seekBackward()` using the wrong unit and offset syntax
+  * Fixed `getPosition()` always returning `null` because the CLI prints fractional seconds
+
 ## 1.2.1
 
 * Rewrote README for clarity — shorter, more direct, less boilerplate
