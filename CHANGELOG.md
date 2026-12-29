@@ -2,12 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
-## Unreleased
+## 1.3.0
 
 * **Bug Fixes**:
   * Fixed `seekTo()` passing microseconds to the playerctl CLI, which expects seconds ([#1](https://github.com/chinmay-singh-modak/playerctl/issues/1))
   * Fixed `seek()`, `seekForward()` and `seekBackward()` using the wrong unit and offset syntax
   * Fixed `getPosition()` always returning `null` because the CLI prints fractional seconds
+  * Fixed `increaseVolume()` and `decreaseVolume()` not catching errors thrown while setting the volume
+* **Improvements**:
+  * Support `equatable` 3.x
+  * Resolved static analysis warnings in `lib/`
 
 ## 1.2.1
 

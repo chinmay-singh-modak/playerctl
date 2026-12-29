@@ -25,7 +25,7 @@ sudo zypper install playerctl
 
 ```yaml
 dependencies:
-  playerctl: ^1.2.0
+  playerctl: ^1.3.0
 ```
 
 Or from source:
